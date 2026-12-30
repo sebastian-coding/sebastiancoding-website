@@ -1,5 +1,23 @@
 ---
-import NotFoundPage from '../components/pages/NotFoundPage.astro';
+import Base from '../layouts/Base.astro';
+import {pagePaths} from '../i18n/routes';
+import {useTranslations} from '../i18n/utils';
+
+const en = useTranslations('en');
+const es = useTranslations('es');
 ---
 
-<NotFoundPage lang="en"/>
+<Base lang="en" title={`${en('notFound.title')} | sebastiancoding`} description={en('notFound.description')} noindex>
+    <div class="column">
+        <p class="meta">404</p>
+        <h1 class="brace">{en('notFound.title')}</h1>
+        <p>{en('notFound.description')}</p>
+        <p><a href={pagePaths.home.en}>{en('notFound.back')} →</a></p>
+
+        <div class="block" lang="es">
+            <h2>{es('notFound.title')}</h2>
+            <p>{es('notFound.description')}</p>
+            <p><a href={pagePaths.home.es}>{es('notFound.back')} →</a></p>
+        </div>
+    </div>
+</Base>

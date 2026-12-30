@@ -1,9 +1,0 @@
-[build]
-  command = "pnpm build"
-  publish = "dist"
-
-# Spanish URLs that do not exist get the Spanish 404 page
-[[redirects]]
-  from = "/es/*"
-  to = "/es/404/"
-  status = 404
