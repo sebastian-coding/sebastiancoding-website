@@ -1,0 +1,64 @@
+---
+import {Image} from 'astro:assets';
+import decodeSpot from '../../assets/sections/decode.jpg';
+import actOfBreathing from '../../assets/sections/act-of-breathing.jpg';
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import {type Category, type Lang, sectionPaths} from '../../i18n/routes';
+import {sections} from '../../i18n/ui';
+import {getPosts} from '../../lib/posts';
+
+interface Props {
+    lang: Lang;
+    category: Category;
+}
+
+const {lang, category} = Astro.props;
+const {name, title, description} = sections[category][lang];
+const posts = await getPosts(lang, category);
+const cover = {'decode-spot': decodeSpot, 'act-of-breathing': actOfBreathing, distopica: undefined}[category];
+---
+
+<Base lang={lang} title={`${title} | sebastiancoding`} description={description} alternates={sectionPaths[category]}>
+    <h1 class="brace">{name}</h1>
+    <p class="lede">{description}</p>
+    {cover && <Image class="cover" src={cover} alt="" width={960} height={480} priority/>}
+    {category === 'distopica' && (
+        <aside class="warning">
+            <span>Esta obra está clasificada:</span>
+            <strong>Distópica</strong>
+            <span>Lenguaje inapropiado, Temas para adultos, Alcohol</span>
+        </aside>
+    )}
+    <PostList posts={posts} lang={lang} showSection={false} heading="h2"/>
+</Base>
+
+<style>
+    .lede {
+        max-width: var(--measure);
+        color: var(--muted);
+        font-size: 1.25rem;
+    }
+
+    .cover {
+        display: block;
+        width: 100%;
+        margin-block: 2rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+    }
+
+    .warning {
+        display: flex;
+        flex-direction: column;
+        margin-block: 2rem;
+        padding: 0.5rem 0 0.5rem 1.25rem;
+        border-left: 4px solid var(--accent);
+    }
+
+    .warning strong {
+        font-size: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+</style>

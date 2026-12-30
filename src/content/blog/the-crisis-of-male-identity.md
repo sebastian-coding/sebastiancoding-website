@@ -1,10 +1,11 @@
 ---
 title: 'The crisis of male identity'
 description: 'What if everything you thought you knew about masculinity was wrong?'
-pubDate: 'Jan 29 2025'
-heroImage: '/the-crisis-of-male-identity.jpg'
+pubDate: 2025-01-29
+heroImage: '../../assets/posts/the-crisis-of-male-identity.jpg'
 category: 'act-of-breathing'
 type: 'post'
+translationKey: 'male-identity'
 ---
 
 Male identity has historically been shaped by values, responsibilities, and principles that served as a guide in a

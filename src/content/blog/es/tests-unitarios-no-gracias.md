@@ -1,10 +1,11 @@
 ---
 title: '¿Test unitarios? No, gracias'
 description: 'Aunque siempre se habla de test unitarios, estos realmente dan poca utilidad, en comparación a otros tipos de tests, como los tests E2E'
-pubDate: 'Oct 04 2024'
-heroImage: '/unit-testing.jpg'
-category: 'decode-spot-es'
+pubDate: 2024-10-04
+heroImage: '../../../assets/posts/unit-testing.jpg'
+category: 'decode-spot'
 type: 'post'
+translationKey: 'unit-testing'
 ---
 
 En algún momento, tuve que alcanzar el absurdo del 90% de cobertura en los tests. ¿Pero adivinen qué? Eran todos

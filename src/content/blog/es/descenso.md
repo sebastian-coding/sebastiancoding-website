@@ -1,8 +1,7 @@
 ---
 title: 'Descenso'
 description: 'Un poema titulado: Descenso'
-pubDate: 'Oct 04 2024'
-heroImage: '/blog-placeholder-1.jpg'
+pubDate: 2024-10-04
 category: 'distopica'
 type: 'poem'
 ---

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import SectionLinks from '../SectionLinks.astro';
+import {type Lang, pagePaths} from '../../i18n/routes';
+import {useTranslations} from '../../i18n/utils';
+import {getPosts} from '../../lib/posts';
+
+interface Props {
+    lang: Lang;
+}
+
+const {lang} = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+---
+
+<Base lang={lang} title={`${t('blog.title')} | sebastiancoding`} description={t('blog.description')} alternates={pagePaths.blog}>
+    <h1 class="brace">{t('blog.heading')}</h1>
+    <SectionLinks lang={lang}/>
+    <div class="block">
+        <PostList posts={posts} lang={lang} heading="h2"/>
+    </div>
+</Base>

@@ -1,7 +1,12 @@
 {
   "name": "sebastiancoding-website",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -10,12 +15,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/mdx": "^4.0.3",
-    "@astrojs/partytown": "^2.1.2",
-    "@astrojs/rss": "^4.0.10",
-    "@astrojs/sitemap": "^3.2.1",
-    "astro": "^5.1.1",
-    "typescript": "^5.4.5"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/partytown": "^2.1.9",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/atkinson-hyperlegible-mono": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource/newsreader": "^6.0.2",
+    "astro": "^7.5.4",
+    "satori": "^0.67.2",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
   }
 }

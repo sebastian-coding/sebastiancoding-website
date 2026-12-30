@@ -1,0 +1,7 @@
+# Dependencies allowed to run their install scripts
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# Skip versions published in the last 24 hours (in minutes)
+minimumReleaseAge: 1440

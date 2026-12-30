@@ -1,8 +1,7 @@
 ---
 title: 'Roto'
 description: 'Un poema titulado: Roto'
-pubDate: 'Oct 04 2024'
-heroImage: '/blog-placeholder-2.jpg'
+pubDate: 2024-10-04
 category: 'distopica'
 type: 'poem'
 ---

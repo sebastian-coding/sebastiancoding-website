@@ -1,10 +1,11 @@
 ---
 title: 'Suffering as a force behind transformation'
 description: 'Suffering can be painful and challenging for most people, but it can be used to transform our reality.'
-pubDate: 'Dec 5 2024'
-heroImage: '/suffering-as-force-behind-transformation.jpg'
+pubDate: 2024-12-05
+heroImage: '../../assets/posts/suffering-as-force-behind-transformation.jpg'
 category: 'act-of-breathing'
 type: 'post'
+translationKey: 'suffering'
 ---
 
 Living is suffering. Every human being experiences some form of suffering at some point in their life. Suffering could

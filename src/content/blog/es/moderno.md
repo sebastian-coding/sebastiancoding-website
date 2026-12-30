@@ -1,8 +1,7 @@
 ---
 title: 'Moderno'
 description: 'Un poema titulado: Moderno'
-pubDate: 'Dec 5 2024'
-heroImage: '/blog-placeholder-4.jpg'
+pubDate: 2024-12-05
 category: 'distopica'
 type: 'poem'
 ---

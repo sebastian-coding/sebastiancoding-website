@@ -1,10 +1,11 @@
 ---
 title: 'Construyendo un Entorno de Pruebas E2E con Docker Compose'
 description: 'Aprende a configurar un entorno completo para pruebas de extremo a extremo utilizando Docker Compose, simplificando los flujos de trabajo de desarrollo y los procesos de pruebas'
-pubDate: 'Dec 5 2024'
-heroImage: '/docker-compose.jpg'
-category: 'decode-spot-es'
+pubDate: 2024-12-05
+heroImage: '../../../assets/posts/docker-compose.jpg'
+category: 'decode-spot'
 type: 'post'
+translationKey: 'e2e-docker-compose'
 ---
 
 Configurar un entorno listo para el desarrollo de testing E2E puede ser complicado, especialmente cuando se necesitan
@@ -224,7 +225,7 @@ go test ./...
 
 ¡Como pueden ver, todos nuestros tests están pasando!
 
-![image](/testing-passing.png)
+![Todos los tests pasando](../../../assets/posts/testing-passing.png)
 
 Esto significa que nuestro entorno de pruebas E2E está simulando todo correctamente, y que nuestro sistema se comporta
 exactamente como se esperaba bajo las condiciones de prueba. Desde la inicialización de la base de datos hasta las

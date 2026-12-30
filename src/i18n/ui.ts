@@ -1,5 +1,3 @@
-export const showDefaultLang = false;
-
 export const languages = {
     en: 'English',
     es: 'Español',
@@ -7,42 +5,105 @@ export const languages = {
 
 export const defaultLang = 'en';
 
+export const locales = {
+    en: {date: 'en-US', og: 'en_US'},
+    es: {date: 'es-419', og: 'es_LA'},
+};
+
 export const ui = {
     en: {
-        'site.title': 'sebastiancoding - Through life and coding',
         'nav.home': 'Home',
+        'nav.blog': 'Blog',
         'nav.about': 'About me',
-        'copyright:content': 'The content of',
-        'copyright.site': 'this website',
-        'copyright.connector': 'by',
-        'copyright.license': 'is licensed under',
-        'social.twitter': 'Follow me on Twitter',
-        'social.instagram': 'Follow me on Instagram',
-        'social.linkedin': 'Add me on LinkedIn',
-        'social.github': 'Take a look at my coding style',
+        'nav.menu': 'Menu',
+        'nav.label': 'Main navigation',
+        'skip': 'Skip to content',
+        'theme.toggle': 'Switch between light and dark mode',
+        'language.switch': 'Leer en español',
+        'copyright.license': 'Content licensed under',
+        'copyright.terms': 'You may share it with credit, for non-commercial use and without changes.',
+        'social.label': 'Social networks',
+        'social.follow': 'Follow me on',
+        'home.title': 'Sebastian Cardozo (sebastiancoding) — Through code and life',
+        'home.description': 'Sebastian Cardozo (sebastiancoding) writes about code and the harsh parts of life, with no taboos. Think out loud and disagree freely.',
+        'home.greeting': 'Hello, Decoder!',
+        'home.intro': 'Come in, get comfortable. You’re allowed to think out loud here, and you don’t need permission to disagree.',
+        'home.more': 'More about me',
+        'home.latest': 'Latest writing',
+        'home.all': 'All posts',
+        'home.sections': 'Sections',
+        'blog.title': 'Blog — Articles on code and life',
+        'blog.description': 'Every article by Sebastian Cardozo: programming and tech industry posts in DecodeSpot, and personal essays in The Act of Breathing.',
+        'blog.heading': 'Blog',
+        'post.minutes': 'min read',
+        'post.updated': 'Last updated on',
+        'post.contents': 'Contents',
+        'post.translation': 'Leer en español',
+        'post.previous': 'Older',
+        'post.next': 'Newer',
+        'post.pagination': 'More posts in this section',
+        'about.title': 'About Sebastian Cardozo (sebastiancoding)',
+        'about.description': 'Sebastian Cardozo on leaving employment to become a businessman, building Junti, and writing about the harsh parts of life with no taboos.',
+        'about.heading': 'About me',
+        'about.photo': 'Portrait of Sebastian Cardozo',
+        'about.connect': 'Find me',
+        'notFound.title': 'Page not found',
+        'notFound.description': 'The page you are looking for does not exist.',
+        'notFound.back': 'Back to the home page',
     },
     es: {
-        'site.title': 'sebastiancoding - Entre la vida y el código',
         'nav.home': 'Inicio',
+        'nav.blog': 'Blog',
         'nav.about': 'Sobre mí',
-        'copyright:content': 'El contenido de',
-        'copyright.site': 'este sitio web',
-        'copyright.connector': 'por',
-        'copyright.license': 'se encuentra bajo licencia',
-        'social.twitter': 'Sígueme en Twitter',
-        'social.instagram': 'Sígueme en Instagram',
-        'social.linkedin': 'Agrégame a LinkedIn',
-        'social.github': 'Dale un vistazo a mi código',
+        'nav.menu': 'Menú',
+        'nav.label': 'Navegación principal',
+        'skip': 'Saltar al contenido',
+        'theme.toggle': 'Cambiar entre modo claro y oscuro',
+        'language.switch': 'Read in English',
+        'copyright.license': 'Contenido bajo licencia',
+        'copyright.terms': 'Puedes compartirlo dando crédito, sin fines comerciales y sin modificarlo.',
+        'social.label': 'Redes sociales',
+        'social.follow': 'Sígueme en',
+        'home.title': 'Sebastián Cardozo (sebastiancoding) — Entre la vida y el código',
+        'home.description': 'Sebastián Cardozo (sebastiancoding) escribe sobre código y lo duro de la vida, sin tabúes. Piensa en voz alta y lleva la contraria.',
+        'home.greeting': '¡Hola, Decoder!',
+        'home.intro': 'Pasa, ponte cómodo. Aquí puedes pensar en voz alta, y no necesitas permiso para llevar la contraria.',
+        'home.more': 'Más sobre mí',
+        'home.latest': 'Lo más reciente',
+        'home.all': 'Todas las publicaciones',
+        'home.sections': 'Secciones',
+        'blog.title': 'Blog — Artículos sobre código y vida',
+        'blog.description': 'Todos los escritos de Sebastián Cardozo: programación en DecodeSpot, ensayos en El Hecho de Respirar y poemas en Distópica.',
+        'blog.heading': 'Blog',
+        'post.minutes': 'min de lectura',
+        'post.updated': 'Actualizado el',
+        'post.contents': 'Contenido',
+        'post.translation': 'Read in English',
+        'post.previous': 'Anterior',
+        'post.next': 'Siguiente',
+        'post.pagination': 'Más publicaciones de esta sección',
+        'about.title': 'Sobre Sebastián Cardozo (sebastiancoding)',
+        'about.description': 'Sebastián Cardozo sobre dejar el empleo para ser un hombre de negocios, construir Junti y escribir sin tabúes sobre lo duro de la vida.',
+        'about.heading': 'Sobre mí',
+        'about.photo': 'Retrato de Sebastián Cardozo',
+        'about.connect': 'Encuéntrame',
+        'notFound.title': 'Página no encontrada',
+        'notFound.description': 'La página que buscas no existe.',
+        'notFound.back': 'Volver al inicio',
     },
 } as const;
 
-type RoutesType = {
-    [key: string]: Record<string, string>;
-};
-
-export const routes: RoutesType = {
-    es: {
-        'blog': 'blog',
-        'about': 'sobre-mi'
+export const sections = {
+    'decode-spot': {
+        en: {name: 'DecodeSpot™', title: 'DecodeSpot™ — Programming and tech industry', description: 'The ultimate space to discuss, dissect, and tackle the current challenges and trends shaping the tech industry.'},
+        es: {name: 'DecodeSpot™', title: 'DecodeSpot™ — Programación e industria tecnológica', description: 'El espacio definitivo para debatir, analizar y enfrentar los desafíos y tendencias actuales de la industria tecnológica.'},
     },
-}
+    'act-of-breathing': {
+        en: {name: 'The Act of Breathing', title: 'The Act of Breathing — Essays about life', description: 'Unspoken truths, subtle battles, and the art of keeping on. It’s all about life.'},
+        es: {name: 'El Hecho de Respirar', title: 'El Hecho de Respirar — Ensayos sobre la vida', description: 'Verdades incómodas, luchas silenciosas y el arte de continuar. Todo sobre la vida.'},
+    },
+    'distopica': {
+        en: {name: 'Distópica', title: 'Distópica — Poems', description: 'A selection of original poems, in Spanish.'},
+        es: {name: 'Distópica', title: 'Distópica — Poemas originales', description: 'Una selección exclusiva de poemas originales, con actualizaciones semanales.'},
+    },
+} as const;

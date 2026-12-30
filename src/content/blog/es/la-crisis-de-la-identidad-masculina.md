@@ -1,10 +1,11 @@
 ---
 title: 'La crisis de la identidad masculina'
 description: '¿Y si todo lo que creías saber sobre la masculinidad estuviera equivocado?'
-pubDate: 'Jan 29 2025'
-heroImage: '/the-crisis-of-male-identity.jpg'
-category: 'hecho-de-respirar'
+pubDate: 2025-01-29
+heroImage: '../../../assets/posts/the-crisis-of-male-identity.jpg'
+category: 'act-of-breathing'
 type: 'post'
+translationKey: 'male-identity'
 ---
 
 La identidad masculina ha sido históricamente moldeada por valores, responsabilidades y principios que servían como guía

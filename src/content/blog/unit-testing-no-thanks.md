@@ -1,10 +1,11 @@
 ---
 title: 'Unit testing? No, thanks'
 description: 'Everybody talks about unit testing. But are they really useful, compared to other types of tests, like E2E tests?'
-pubDate: 'Oct 04 2024'
-heroImage: '/unit-testing.jpg'
+pubDate: 2024-10-04
+heroImage: '../../assets/posts/unit-testing.jpg'
 category: 'decode-spot'
 type: 'post'
+translationKey: 'unit-testing'
 ---
 
 At one point, I had to hit the wild goal of 90% test coverage. But guess what? It was all unit tests. And guess again…

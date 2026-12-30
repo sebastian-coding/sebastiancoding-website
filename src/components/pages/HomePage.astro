@@ -1,0 +1,90 @@
+---
+import {Image} from 'astro:assets';
+import portrait from '../../assets/portrait.jpg';
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import SectionLinks from '../SectionLinks.astro';
+import SocialLinks from '../SocialLinks.astro';
+import {type Lang, pagePaths} from '../../i18n/routes';
+import {useTranslations} from '../../i18n/utils';
+import {getPosts} from '../../lib/posts';
+import {personGraph} from '../../lib/schema';
+
+interface Props {
+    lang: Lang;
+}
+
+const {lang} = Astro.props;
+const t = useTranslations(lang);
+const latest = (await getPosts(lang)).slice(0, 6);
+---
+
+<Base
+        lang={lang}
+        title={t('home.title')}
+        description={t('home.description')}
+        alternates={pagePaths.home}
+        jsonLd={personGraph(Astro.site!)}
+>
+    <section class="intro">
+        <div>
+            <h1 class="brace">{t('home.greeting')}</h1>
+            <p>{t('home.intro')}</p>
+            <p><a href={pagePaths.about[lang]}>{t('home.more')} →</a></p>
+            <SocialLinks lang={lang} labels/>
+        </div>
+        <div class="portrait">
+            <Image src={portrait} alt={t('about.photo')} width={640} height={640} priority/>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>{t('home.latest')}</h2>
+        <PostList posts={latest} lang={lang}/>
+        <p><a href={pagePaths.blog[lang]}>{t('home.all')} →</a></p>
+    </section>
+
+    <section class="block">
+        <h2>{t('home.sections')}</h2>
+        <SectionLinks lang={lang}/>
+    </section>
+</Base>
+
+<style>
+    .intro {
+        display: grid;
+        grid-template-columns: 1fr 16rem;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .intro p {
+        max-width: 36rem;
+        font-size: 1.25rem;
+    }
+
+    .portrait {
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 50%;
+    }
+
+    .portrait :global(img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1);
+    }
+
+    @media (max-width: 720px) {
+        .intro {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .portrait {
+            order: -1;
+            width: 9rem;
+        }
+    }
+</style>
