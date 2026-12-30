@@ -1,10 +1,11 @@
 ---
 title: 'Building an E2E Testing Environment with Docker Compose'
 description: 'Learn how to set up a complete environment for end-to-end testing using Docker Compose, simplifying development workflows and testing processes'
-pubDate: 'Dec 5 2024'
-heroImage: '/docker-compose.jpg'
+pubDate: 2024-12-05
+heroImage: '../../assets/posts/docker-compose.jpg'
 category: 'decode-spot'
 type: 'post'
+translationKey: 'e2e-docker-compose'
 ---
 
 Setting up a development-ready environment for E2E testing can be tricky, especially when multiple services need to run
@@ -228,7 +229,7 @@ go test ./...
 
 As you can see, all our tests are passing!
 
-![image](/testing-passing.png)
+![All tests passing](../../assets/posts/testing-passing.png)
 
 This means our E2E testing environment is successfully emulating real-world interactions, and our system is behaving
 exactly as expected under test conditions. From database initialization to API calls and service orchestration, every

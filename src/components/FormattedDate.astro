@@ -1,17 +1,15 @@
 ---
+import type {Lang} from '../i18n/routes';
+import {locales} from '../i18n/ui';
+
 interface Props {
-	date: Date;
+    date: Date;
+    lang: Lang;
 }
 
-const { date } = Astro.props;
+const {date, lang} = Astro.props;
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString(undefined, {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
+<time datetime={date.toISOString().slice(0, 10)}>
+    {date.toLocaleDateString(locales[lang].date, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'})}
 </time>

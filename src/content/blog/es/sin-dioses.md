@@ -1,8 +1,7 @@
 ---
 title: 'Sin Dioses'
 description: 'Un poema titulado: Sin Dioses'
-pubDate: 'Dec 5 2024'
-heroImage: '/blog-placeholder-3.jpg'
+pubDate: 2024-12-05
 category: 'distopica'
 type: 'poem'
 ---

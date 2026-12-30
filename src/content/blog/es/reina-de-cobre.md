@@ -1,8 +1,7 @@
 ---
 title: 'Reina de Cobre'
 description: 'Un poema titulado: Reina de Cobre'
-pubDate: 'Jan 29 2025'
-heroImage: '/blog-placeholder-1.jpg'
+pubDate: 2025-01-29
 category: 'distopica'
 type: 'poem'
 ---

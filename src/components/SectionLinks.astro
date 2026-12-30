@@ -1,0 +1,59 @@
+---
+import {categories, type Lang, sectionPaths} from '../i18n/routes';
+import {sections} from '../i18n/ui';
+
+interface Props {
+    lang: Lang;
+}
+
+const {lang} = Astro.props;
+const items = categories
+    .filter((category) => sectionPaths[category][lang])
+    .map((category) => ({href: sectionPaths[category][lang], ...sections[category][lang]}));
+---
+
+<ul>
+    {items.map((item) => (
+        <li>
+            <h3 class="brace"><a href={item.href}>{item.name}</a></h3>
+            <p>{item.description}</p>
+        </li>
+    ))}
+</ul>
+
+<style>
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        position: relative;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+    }
+
+    li:hover {
+        border-color: var(--accent);
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    p {
+        margin: 0;
+        color: var(--muted);
+    }
+</style>

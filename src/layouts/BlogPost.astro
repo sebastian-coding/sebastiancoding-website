@@ -1,100 +1,215 @@
 ---
-import type {CollectionEntry} from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import {Image} from 'astro:assets';
+import {render} from 'astro:content';
+import Base from './Base.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import {getLangFromUrl} from "../i18n/utils";
-import {SITE_TITLE} from "../consts";
+import {pagePaths, postPath, sectionPaths} from '../i18n/routes';
+import {sections} from '../i18n/ui';
+import {useTranslations} from '../i18n/utils';
+import {getPostAlternates, getPosts, type Post, postLang, readingMinutes} from '../lib/posts';
+import {person} from '../lib/schema';
 
-type Props = CollectionEntry<'blog'>['data'];
+interface Props {
+    post: Post;
+}
 
-const {title, description, pubDate, updatedDate, heroImage, type} = Astro.props;
-const lang = getLangFromUrl(Astro.url);
+const {post} = Astro.props;
+const {title, description, pubDate, updatedDate, heroImage, type, category} = post.data;
+const lang = postLang(post);
+const t = useTranslations(lang);
+const isPoem = type === 'poem';
+
+const {Content, headings} = await render(post);
+const contents = headings.filter((heading) => heading.depth === 2);
+
+const alternates = await getPostAlternates(post);
+const translation = alternates[lang === 'en' ? 'es' : 'en'];
+
+const siblings = await getPosts(lang, category);
+const index = siblings.findIndex((item) => item.id === post.id);
+const newer = siblings[index - 1];
+const older = siblings[index + 1];
+
+const section = sections[category][lang];
+const sectionPath = sectionPaths[category][lang]!;
+const image = `/og/${post.id}.png`;
+const site = Astro.site!;
+const url = new URL(postPath(post.id), site).href;
+
+const jsonLd = [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description,
+        inLanguage: lang,
+        url,
+        mainEntityOfPage: url,
+        image: new URL(image, site).href,
+        datePublished: pubDate.toISOString(),
+        dateModified: (updatedDate ?? pubDate).toISOString(),
+        articleSection: section.name,
+        author: person(site),
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            {name: t('nav.blog'), item: new URL(pagePaths.blog[lang], site).href},
+            {name: section.name, item: new URL(sectionPath, site).href},
+            {name: title, item: url},
+        ].map((entry, position) => ({'@type': 'ListItem', position: position + 1, ...entry})),
+    },
+];
 ---
 
-<html lang={lang}>
-<head>
-    <BaseHead title={`${title} | ${SITE_TITLE}`} description={description} image={heroImage}/>
-    <style>
-        main {
-            width: calc(100% - 2em);
-            max-width: 100%;
-            margin: 0;
-        }
+<Base
+        lang={lang}
+        title={`${title} | sebastiancoding`}
+        description={description}
+        alternates={alternates}
+        image={image}
+        type="article"
+        published={pubDate}
+        updated={updatedDate}
+        jsonLd={jsonLd}
+>
+    <article class:list={{poem: isPoem}}>
+        <header class="column">
+            <a class="section meta" href={sectionPath}>{section.name}</a>
+            <h1>{title}</h1>
+            {!isPoem && <p class="lede">{description}</p>}
+            <p class="meta">
+                <FormattedDate date={pubDate} lang={lang}/>
+                {!isPoem && <span>· {readingMinutes(post)} {t('post.minutes')}</span>}
+                {updatedDate && <span>· {t('post.updated')} <FormattedDate date={updatedDate} lang={lang}/></span>}
+                {translation && <span>· <a href={translation} hreflang={lang === 'en' ? 'es' : 'en'}>{t('post.translation')}</a></span>}
+            </p>
+        </header>
 
-        .hero-image {
-            width: 100%;
-        }
+        {heroImage && <Image class="hero" src={heroImage} alt="" width={960} height={480} priority/>}
 
-        .hero-image img {
-            display: block;
-            margin: 0 auto;
-            border-radius: 12px;
-            box-shadow: var(--box-shadow);
-        }
+        <div class="column">
+            {contents.length >= 3 && (
+                <nav class="contents" aria-labelledby="contents-title">
+                    <h2 id="contents-title" class="meta">{t('post.contents')}</h2>
+                    <ol>
+                        {contents.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+                    </ol>
+                </nav>
+            )}
 
-        .prose {
-            width: 720px;
-            max-width: calc(100% - 2em);
-            margin: auto;
-            padding: 1em;
-            color: rgb(var(--gray-dark));
-        }
-
-        .title {
-            margin-bottom: 1em;
-            padding: 1em 0;
-            text-align: center;
-            line-height: 1;
-        }
-
-        .title h1 {
-            margin: 0 0 0.5em 0;
-        }
-
-        .date {
-            margin-bottom: 0.5em;
-            color: rgb(var(--gray));
-        }
-
-        .last-updated-on {
-            font-style: italic;
-        }
-    </style>
-</head>
-
-<body>
-<Header/>
-<main>
-    <article>
-        <div class="hero-image">
-            {heroImage && <img width={1020} height={510} src={heroImage} alt=""/>}
-        </div>
-        <div class="prose">
-            <div class="title">
-                <div class="date">
-                    <FormattedDate date={pubDate}/>
-                    {
-                        updatedDate && (
-                                    <div class="last-updated-on">
-                                        Last updated on
-                                        <FormattedDate date={updatedDate}/>
-                                    </div>
-                        )
-                    }
-                </div>
-                <h1>{title}</h1>
-                <hr/>
+            <div class="prose">
+                <Content/>
             </div>
-            <slot/>
-            <i>{type === 'poem' && (
-                'Esta obra se encuentra debidamente registrada ante la Dirección Nacional de Derecho de Autor (DNDA) ' +
-                'de Colombia y se encuentra protegida por la ley. Cualquier uso no autorizado será sancionado legalmente.'
-            )}</i>
+
+            {isPoem && (
+                <p class="notice meta" lang="es">
+                    Esta obra se encuentra debidamente registrada ante la Dirección Nacional de Derecho de Autor (DNDA)
+                    de Colombia y se encuentra protegida por la ley. Cualquier uso no autorizado será sancionado
+                    legalmente.
+                </p>
+            )}
+
+            {(older || newer) && (
+                <nav class="pagination" aria-label={t('post.pagination')}>
+                    {older && (
+                        <a href={postPath(older.id)}>
+                            <span class="meta">← {t('post.previous')}</span>{older.data.title}
+                        </a>
+                    )}
+                    {newer && (
+                        <a class="next" href={postPath(newer.id)}>
+                            <span class="meta">{t('post.next')} →</span>{newer.data.title}
+                        </a>
+                    )}
+                </nav>
+            )}
         </div>
     </article>
-</main>
-<Footer/>
-</body>
-</html>
+</Base>
+
+<style>
+    header {
+        margin-bottom: 2.5rem;
+    }
+
+    .section {
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+
+    .lede {
+        color: var(--muted);
+        font-size: 1.25rem;
+    }
+
+    header .meta span {
+        margin-left: 0.4em;
+    }
+
+    .hero {
+        display: block;
+        width: 100%;
+        max-width: 56rem;
+        margin: 0 auto 3rem;
+        border-radius: 8px;
+    }
+
+    .contents {
+        margin-bottom: 2.5rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--surface);
+        border-radius: 8px;
+    }
+
+    .contents h2 {
+        margin: 0 0 0.5rem;
+        font-weight: 400;
+        letter-spacing: 0;
+    }
+
+    .contents ol {
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+
+    .poem header {
+        text-align: center;
+    }
+
+    .poem .prose {
+        width: fit-content;
+        margin-inline: auto;
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        line-height: 1.8;
+    }
+
+    .notice {
+        margin-top: 4rem;
+        text-align: center;
+        font-style: italic;
+    }
+
+    .pagination {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .pagination a {
+        display: flex;
+        flex-direction: column;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .pagination .next {
+        grid-column: 2;
+        text-align: right;
+    }
+</style>

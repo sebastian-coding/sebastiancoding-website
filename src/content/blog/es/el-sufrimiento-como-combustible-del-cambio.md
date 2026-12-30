@@ -1,10 +1,11 @@
 ---
 title: 'El sufrimiento como combustible del cambio'
 description: 'Sufrir puede ser doloroso y todo un desafío, pero puede ser una herramienta útil para cambiar nuestra realidad.'
-pubDate: 'Dec 5 2024'
-heroImage: '/suffering-as-force-behind-transformation.jpg'
-category: 'hecho-de-respirar'
+pubDate: 2024-12-05
+heroImage: '../../../assets/posts/suffering-as-force-behind-transformation.jpg'
+category: 'act-of-breathing'
 type: 'post'
+translationKey: 'suffering'
 ---
 
 Vivir es sufrir. Todo ser humano experimenta algún tipo de sufrimiento en algún momento de su vida. El sufrimiento

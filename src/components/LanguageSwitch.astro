@@ -1,0 +1,28 @@
+---
+import {type Alternates, type Lang, pagePaths} from '../i18n/routes';
+import {useTranslations} from '../i18n/utils';
+
+interface Props {
+    lang: Lang;
+    alternates: Alternates;
+}
+
+const {lang, alternates} = Astro.props;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const t = useTranslations(lang);
+// Pages without a translation lead to the other language's home page
+const href = alternates[other] ?? pagePaths.home[other];
+---
+
+<a class="meta" href={href} hreflang={other} lang={other} aria-label={`${other.toUpperCase()} — ${t('language.switch')}`}>
+    {other.toUpperCase()}
+</a>
+
+<style>
+    a {
+        display: inline-grid;
+        place-items: center;
+        min-width: 2.5rem;
+        height: 2.5rem;
+    }
+</style>

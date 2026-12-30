@@ -1,0 +1,49 @@
+---
+import {Image} from 'astro:assets';
+import portrait from '../../assets/portrait.jpg';
+import Base from '../../layouts/Base.astro';
+import SocialLinks from '../SocialLinks.astro';
+import {type Lang, pagePaths} from '../../i18n/routes';
+import {useTranslations} from '../../i18n/utils';
+import {personGraph} from '../../lib/schema';
+
+interface Props {
+    lang: Lang;
+}
+
+const {lang} = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base
+        lang={lang}
+        title={`${t('about.title')} | sebastiancoding`}
+        description={t('about.description')}
+        alternates={pagePaths.about}
+        jsonLd={personGraph(Astro.site!)}
+>
+    <div class="column">
+        <h1 class="brace">{t('about.heading')}</h1>
+        <Image class="photo" src={portrait} alt={t('about.photo')} width={640} height={640} priority/>
+        <div class="prose">
+            <slot/>
+        </div>
+        <h2 class="section-title">{t('about.connect')}</h2>
+        <SocialLinks lang={lang} labels/>
+    </div>
+</Base>
+
+<style>
+    .photo {
+        display: block;
+        width: 100%;
+        max-width: 24rem;
+        margin-bottom: 2rem;
+        border-radius: 8px;
+        filter: grayscale(1);
+    }
+
+    .section-title {
+        margin-top: 3rem;
+    }
+</style>
