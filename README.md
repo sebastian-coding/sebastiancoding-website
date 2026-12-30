@@ -1,6 +1,6 @@
 # sebastiancoding.com
 
-Personal blog in English and Spanish, built with [Astro](https://astro.build) and deployed on Netlify.
+Personal blog in English and Spanish, built with [Astro](https://astro.build) and deployed on Vercel.
 
 ## Commands
 
